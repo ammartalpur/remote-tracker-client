@@ -209,8 +209,9 @@ export default function EmployeeGrid() {
                   <span className="text-slate-300">•</span>
                   {/* 🚀 Restored Rework Button */}
                   <button
-                    onClick={() => handleDeleteEmployee(employee.id , employee.name || "Unknown Employee")}
-                    className="text-amber-600 hover:text-amber-700 font-semibold text-xs transition-colors flex items-center gap-1"
+                    onClick={() => employee.name !== null ? handleDeleteEmployee(employee.id, employee.name) : undefined}
+                    disabled={employee.name === null}
+                    className="text-amber-600 hover:text-amber-700 font-semibold text-xs transition-colors flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <svg
                       className="w-3 h-3"
